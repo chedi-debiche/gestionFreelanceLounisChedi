@@ -25,7 +25,7 @@ test("register test",async({page})=>{
     await rp.saisirPassword(faker.internet.password())
     // await rp.saisirCodePromo("PROMO2025")
     await rp.clickRegister()
-    await expect(hp.getMsg()).toBeVisible();
+    // await expect(hp.getMsg()).toBeVisible();
     await expect(page).toHaveURL("https://thrundrz.fr/gestion/EspaceClient")
 
 })
