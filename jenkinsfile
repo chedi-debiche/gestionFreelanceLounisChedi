@@ -6,6 +6,15 @@ pipeline {
             }
         }
 
+        parameters {
+
+        booleanParam(name: 'ISTAG', defaultValue: true, description: 'lancer avec tag ?')
+
+        choice(name: 'TAGS', choices: ['@TNR', '@Smoke', '@chedi'], description: 'choisi un tag')
+
+    }
+
+
     stages {
      
      

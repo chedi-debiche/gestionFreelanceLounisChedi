@@ -13,7 +13,7 @@ test.beforeEach("setup",async ({page})=>{
 
 })
 
-test("register test",async({page})=>{
+test("register test",{tag: ['@Smoke', '@TNR', '@chedi']},async({page})=>{
 
     const siret = Array.from({ length: 14 }, () => Math.floor(Math.random() * 10)).join('');
 
