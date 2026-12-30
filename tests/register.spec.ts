@@ -28,4 +28,5 @@ test("register test",async({page})=>{
     // await expect(hp.getMsg()).toBeVisible();
     await expect(page).toHaveURL("https://thrundrz.fr/gestion/EspaceClient")
 
+
 })

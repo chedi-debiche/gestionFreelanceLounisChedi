@@ -30,6 +30,20 @@ pipeline {
             }
         }
 
+                stage('lancer avec des tags') {
+            steps {
+              script {
+                  if(params.ISTAG==true){
+                    sh "npx playwright test --grep '${params.TAGS}'"
+                } else {
+                    sh "npx playwirght test"
+                }
+              }
+                
+            }
+        }
+
+
       
     }
 }
