@@ -8,19 +8,20 @@ pipeline {
 
     stages {
      
-
-        stage('vérifier que playwirght est installé') {
-            steps {
-                sh 'npxplaywright --version'
-            }
-        }
-
-
+     
           stage('installer les dependances ') {
             steps {
                 sh 'npm install'
             }
         }
+
+        stage('vérifier que playwirght est installé') {
+            steps {
+                sh 'npx playwright --version'
+            }
+        }
+
+
 
 
           stage('lancer les tests') {
