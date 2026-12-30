@@ -1,0 +1,34 @@
+pipeline {    
+    agent {
+ docker {
+    image 'Playwright:latest',
+    arg '-u root --entrypoint='
+    }
+ }
+
+    stages {
+     
+
+        stage('vérifier que playwirght est installé') {
+            steps {
+                sh 'playwright --version'
+            }
+        }
+
+
+          stage('installer les dependances ') {
+            steps {
+                sh 'npm install'
+            }
+        }
+
+
+          stage('lancer les tests') {
+            steps {
+                sh 'npx playwright test'
+            }
+        }
+
+      
+    }
+}
