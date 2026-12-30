@@ -1,8 +1,8 @@
 pipeline {    
     agent {
  docker {
-    image 'Playwright:latest',
-    args '-u root --entrypoint='
+    image'Playwright:latest',
+    args'-u root --entrypoint='
     }
  }
 
@@ -11,7 +11,7 @@ pipeline {
 
         stage('vérifier que playwirght est installé') {
             steps {
-                sh 'playwright --version'
+                sh 'npxplaywright --version'
             }
         }
 
