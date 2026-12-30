@@ -1,4 +1,4 @@
-import { type Locator, type Page } from "@playwright/test"
+import {  Page } from "@playwright/test"
 
 export class RegisterPOMPage {
     readonly page: Page
@@ -18,8 +18,6 @@ export class RegisterPOMPage {
 
 
         registerBtn: () => this.page.getByRole('button', { name: 'S\'inscrire' }),
-
-        
     }
 
     // 2. actions (async / await)
