@@ -1,10 +1,10 @@
 pipeline {    
     agent {
- docker {
-    image'Playwright:latest',
-    args'-u root --entrypoint='
-    }
- }
+        docker {
+            image'Playwright:latest'
+            args'-u root --entrypoint='
+            }
+        }
 
     stages {
      
