@@ -1,72 +1,53 @@
-pipeline {    
+pipeline {
     agent {
         docker {
-            image'mcr.microsoft.com/playwright:v1.66.1-noble'
-            args'-u root --entrypoint='
-            }
+            // Image officielle Playwright (navigateurs déjà installés)
+            image 'mcr.microsoft.com/playwright:v1.66.1-noble'
+            args '-u root --entrypoint='
         }
-
-        parameters {
-
-        booleanParam(name: 'ISTAG', defaultValue: true, description: 'lancer avec tag ?')
-        booleanBrowser(name: 'ISBROWSER', defaultValue: true ,description:'lancer avec un navigateur?')
-
-        choice(name: 'TAGS', choices: ['@TNR', '@Smoke', '@chedi'], description: 'choisir un tag')
-         choice(name: 'BROWSERS', choices: ['firefox', 'webkit', 'chromium'], description: 'choisir un navigateur')
-
-
     }
 
+    parameters {
+        // Cases à cocher : activer ou non chaque filtre
+        booleanParam(name: 'ISTAG', defaultValue: true, description: 'Lancer avec un tag ?')
+        booleanParam(name: 'ISBROWSER', defaultValue: true, description: 'Lancer avec un navigateur ?')
+
+        // Listes déroulantes : valeur utilisée si la case est cochée
+        choice(name: 'TAGS', choices: ['@TNR', '@Smoke', '@chedi'], description: 'Choisir un tag')
+        choice(name: 'BROWSERS', choices: ['firefox', 'webkit', 'chromium'], description: 'Choisir un navigateur')
+    }
 
     stages {
-     
-     
-          stage('installer les dependances ') {
+        stage('Installer les dépendances') {
             steps {
                 sh 'npm install'
             }
         }
 
-        stage('vérifier que playwirght est installé') {
+        stage('Vérifier que Playwright est installé') {
             steps {
                 sh 'npx playwright --version'
             }
         }
 
-
-
-
-          stage('lancer les tests') {
+        stage('Lancer les tests') {
             steps {
-                sh 'npx playwright test'
+                script {
+                    if (params.ISTAG && params.ISBROWSER) {
+                        // Tag + navigateur
+                        sh "npx playwright test --grep '${params.TAGS}' --project='${params.BROWSERS}'"
+                    } else if (params.ISTAG) {
+                        // Tag seulement
+                        sh "npx playwright test --grep '${params.TAGS}'"
+                    } else if (params.ISBROWSER) {
+                        // Navigateur seulement
+                        sh "npx playwright test --project='${params.BROWSERS}'"
+                    } else {
+                        // Aucun filtre : tous les tests
+                        sh 'npx playwright test'
+                    }
+                }
             }
         }
-
-                stage('lancer avec des tags') {
-            steps {
-              script {
-                  if(params.ISTAG==true && params.ISBROWSER==true){
-                    sh "npx playwright test --grep '${params.TAGS}' --project='${params.BROWSERS}'"
-
-                else if (params.ISTAG==true){
-                    sh "npx playwright test --grep '${params.TAGS}'"
-                }
-                else if(param.ISBROWSER==true){
-                    sh "npx playwright test --project='${params.BROWSERS}'"
-                }
-                } else {
-                    sh "npx playwright test"
-                }
-
-
-
-                
-              }
-                
-            }
-        }
-
-
-      
     }
 }
